@@ -1,4 +1,4 @@
-import { places } from './location-places.js';
+import { places } from './location-places.js?v=parks';
 
 const home = [48.377037, 54.310623];
 const mapElement = document.querySelector('#infrastructure-map');
@@ -13,6 +13,7 @@ const categories = {
   health: { label: 'Здоровье', icon: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8m-4-4v8"/>' },
   sport: { label: 'Спорт', icon: '<path d="M2 10v4m3-7v10m4-12v14m6-14v14m4-12v10m3-7v4M9 12h6"/>' },
   groceries: { label: 'Магазины', icon: '<path d="M5 9h14l1 11H4L5 9Zm4 1V7a3 3 0 0 1 6 0v3"/>' },
+  parks: { label: 'Парки и скверы', icon: '<path d="M12 21v-6m0 1H5l4-5H7l5-8 5 8h-2l4 5h-7"/>' },
   transport: { label: 'Транспорт', icon: '<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14M8 14h.01m8 0h.01M8 18v3m8-3v3"/>' },
   home: { label: 'Льва Толстого, 25', icon: '<path d="m2 11 10-8 10 8M5 10v10h14V10m-9 10v-7h4v7"/>' },
 };
@@ -93,7 +94,7 @@ function positionLabels() {
     const { x, y } = center;
     const gap = radius + 4;
     const distances = priority(place) < 2 ? [gap, gap + 8, gap + 16, gap + 24, gap + 32, gap + 40] : [gap];
-    if (width < 320 && priority(place) < 2) distances.push(gap + 48, gap + 56, gap + 64);
+    if (width < 360 && priority(place) < 2) distances.push(gap + 48, gap + 56, gap + 64, gap + 76, gap + 88);
     const candidatePositions = distances.flatMap(distance => {
       const diagonal = distance * .72;
       return [
@@ -187,7 +188,7 @@ function setFilter(key) {
 function addPin(place) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = place.category === 'home' ? 'map-pin map-pin-home' : 'map-pin';
+  button.className = `map-pin map-pin-${place.category}`;
   button.setAttribute('aria-label', place.name);
   button.title = place.name;
   button.innerHTML = icon(categories[place.category].icon);

@@ -1,5 +1,26 @@
-// Источник: OpenStreetMap contributors, ODbL.
+// Источник существующих меток: OpenStreetMap contributors, ODbL.
 export const places = [
+  {
+    category: 'parks',
+    name: 'Сквер имени Ильи Ульянова',
+    label: 'Сквер Ильи Ульянова',
+    location: [48.378056, 54.308889],
+    address: 'Улица 12 Сентября',
+  },
+  {
+    category: 'parks',
+    name: 'Сквер имени Ивана Яковлева',
+    label: 'Сквер Ивана Яковлева',
+    location: [48.37908, 54.30981],
+    address: 'Улица Льва Толстого, у пересечения с улицей 12 Сентября',
+  },
+  {
+    category: 'parks',
+    name: 'Детский парк имени Александра Матросова',
+    label: 'Парк Матросова',
+    location: [48.39061, 54.31090],
+    address: 'Улица Льва Толстого, 44',
+  },
   {
     "category": "education",
     "name": "Детский сад № 132",

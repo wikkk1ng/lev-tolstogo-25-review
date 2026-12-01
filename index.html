@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="style.css?v=plans-menu">
   <link rel="stylesheet" href="viewers.css">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="location-map.css">
+  <link rel="stylesheet" href="location-map.css?v=parks">
+  <link rel="stylesheet" href="apartments.css">
   <script src="content.js" defer></script>
   <script src="app.js?v=hero-transition" defer></script>
   <script type="module" src="house-model.js?v=landscaped"></script>
-  <script type="module" src="location-map.js"></script>
+  <script type="module" src="location-map.js?v=parks"></script>
+  <script type="module" src="apartments.js"></script>
 </head>
 <body>
 <a class="skip" href="#about">Перейти к содержанию</a>
@@ -97,7 +99,7 @@
     <div class="section-head location-intro">
       <h2>Исторический центр</h2>
       <p class="location-address">Ульяновск, ул. Льва Толстого, 25</p>
-      <p>Дом расположен среди исторических улиц Ульяновска. Рядом кафе, культурные места и деловые пространства. На карте можно найти ближайшие школы, магазины, спортивные объекты и остановки.</p>
+      <p>Дом расположен среди исторических улиц Ульяновска. Рядом кафе, культурные места и деловые пространства. Для прогулок с детьми подойдут скверы и детский парк имени Александра Матросова. На карте также отмечены школы, магазины, спортивные объекты и остановки.</p>
     </div>
     <div class="map-panel">
       <div class="nearby-map-layout">
@@ -116,6 +118,7 @@
         <div><h3>Образование</h3><p>Школа № 6 имени И. Н. Ульянова, детские сады № 6 и № 132.</p></div>
         <div><h3>Здоровье и спорт</h3><p>Детская больница № 1, поликлиника № 2, «Динамо» и ULTRA.</p></div>
         <div><h3>Магазины</h3><p>«Магнит», «Пятёрочка» и торговый центр «Пассаж».</p></div>
+        <div><h3>Парки и скверы</h3><p>Скверы Ильи Ульянова и Ивана Яковлева, детский парк имени Александра Матросова.</p></div>
         <div><h3>Транспорт</h3><p>Остановки «Улица Льва Толстого» и «Улица 12 Сентября».</p></div>
       </div>
     </div>
@@ -177,7 +180,19 @@
         <div class="plans-toolbar"><div class="filters" role="group" aria-label="Выбор этажа"><button data-floor="1" class="active" aria-pressed="true">1 этаж</button><button data-floor="2" aria-pressed="false">2 этаж</button><button data-floor="3" aria-pressed="false">3 этаж</button></div><span id="floor-label" aria-live="polite">План 1-го этажа</span></div>
       </div>
       <div class="plans-preview">
-        <div class="floor-card"><button id="floor-preview" class="floor-preview" aria-label="Открыть галерею планировок с 1-го этажа"><img id="floor-image" src="assets/floor-pdf-1-preview.png" alt="Полный план 1-го этажа" width="1400" height="1042" loading="lazy"><span class="zoom-hint">Открыть галерею</span></button><div class="floor-actions"><p>Оригинальный поэтажный план</p><button class="button" id="floor-inquiry" data-inquiry="Квартиры на 1-м этаже">Обсудить квартиры </button></div></div><p class="fineprint">Откройте чертёж, чтобы рассмотреть подписи и размеры.</p>
+        <div class="floor-card">
+          <div class="floor-preview">
+            <div class="apartment-plan">
+              <img id="floor-image" src="assets/floor-pdf-1-preview.png" alt="Полный план 1-го этажа" width="1400" height="1042" loading="lazy">
+              <div id="apartment-hotspots" class="apartment-hotspots" role="group" aria-label="Квартиры на плане выбранного этажа"></div>
+            </div>
+          </div>
+          <div class="floor-actions">
+            <button type="button" class="text-link apartment-floor-link" id="floor-preview" aria-label="Открыть галерею планировок с 1-го этажа">Открыть план этажа</button>
+            <button class="button" id="floor-inquiry" data-inquiry="Квартиры на 1-м этаже">Обсудить квартиры</button>
+          </div>
+        </div>
+        <p class="fineprint">Выберите квартиру на схеме, чтобы рассмотреть её план и подписи помещений.</p>
       </div>
     </div>
   </section>
@@ -242,6 +257,19 @@
     <button type="button" data-orbit="25deg 72deg" data-radius="54" data-target="1.25m 4.4m -12m" aria-pressed="false" disabled>С улицы</button>
     <button type="button" data-orbit="-142deg 65deg" data-radius="60" data-target="1.25m 4.4m -16m" aria-pressed="false" disabled>Со двора</button>
     <button type="button" data-orbit="2deg 13deg" data-radius="112" aria-pressed="false" disabled>Сверху</button>
+  </div>
+</dialog>
+<dialog id="apartment-dialog" aria-labelledby="apartment-title">
+  <button type="button" class="close-dialog" id="apartment-close" aria-label="Закрыть план квартиры">×</button>
+  <h2 id="apartment-title"></h2>
+  <p id="apartment-details"></p>
+  <div class="apartment-layout">
+    <figure id="apartment-figure"></figure>
+    <div class="apartment-legend">
+      <h3>Помещения</h3>
+      <ol id="apartment-rooms"></ol>
+      <p>Подписи даны по условным обозначениям чертежа.</p>
+    </div>
   </div>
 </dialog>
 <dialog id="image-dialog" aria-labelledby="viewer-title">

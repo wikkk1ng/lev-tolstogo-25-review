@@ -1,0 +1,61 @@
+.apartment-plan { position: relative; width: min(100%, 930px); margin-inline: auto; }
+.floor-preview:has(.apartment-plan) { cursor: auto; }
+.floor-preview img { width: 100%; }
+.apartment-hotspots { position: absolute; inset: 0; pointer-events: none; }
+.apartment-hotspot {
+  position: absolute;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  pointer-events: auto;
+}
+.apartment-hotspot:hover, .apartment-hotspot:focus-visible { background: rgb(115 69 54 / 22%); }
+.apartment-hotspot span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fffaf4;
+  border-radius: 999px;
+  padding: 2px 6px;
+  color: #fffaf4;
+  background: var(--dark);
+  font-size: clamp(9px, 1vw, 13px);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.apartment-hotspot:focus-visible span { background: var(--accent); outline: 2px solid var(--ink); }
+.apartment-floor-label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.apartment-floor-link { border: 0; padding: 0; background: none; cursor: pointer; }
+#apartment-dialog {
+  width: min(960px, calc(100% - 24px));
+  padding: clamp(17px, 3.5vw, 32px);
+  overflow: auto;
+}
+#apartment-title { padding-right: 35px; font-size: clamp(24px, 4vw, 39px); }
+#apartment-details { margin: 4px 0 16px; color: var(--muted); font-size: 15px; }
+.apartment-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(168px, 220px); align-items: start; gap: 20px; }
+#apartment-figure { position: relative; width: 100%; max-width: calc(60vh * var(--crop-ratio)); aspect-ratio: var(--crop-ratio); justify-self: center; }
+.apartment-drawing { position: absolute; inset: 0; overflow: hidden; }
+.apartment-drawing img { position: absolute; max-width: none; height: auto; }
+.apartment-room-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(17px, 2.8vw, 25px);
+  aspect-ratio: 1;
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--light-text);
+  font-size: clamp(10px, 1.6vw, 13px);
+  font-weight: 700;
+}
+.apartment-legend h3 { font-size: 17px; }
+#apartment-rooms { margin: 8px 0; padding-left: 24px; font-size: 14px; }
+.apartment-legend p { color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) {
+  .apartment-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #apartment-figure { max-width: none; }
+}

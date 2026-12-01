@@ -104,6 +104,7 @@
   color: #fff;
   box-shadow: 0 1px 5px #253b3d30;
 }
+.nearby-map .map-pin-parks { background: #476547; }
 .nearby-map .map-pin-home {
   z-index: 2;
   width: 39px;
@@ -118,7 +119,7 @@
 .nearby-map .maplibregl-popup-close-button { width: 24px; height: 24px; font-size: 18px; }
 .map-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
   gap: 18px 24px;
   margin-top: 24px;
 }
