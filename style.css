@@ -323,6 +323,13 @@ a, button { touch-action: manipulation; }
 .photo img { aspect-ratio: 4 / 3; object-fit: cover; }
 .section-head { margin-bottom: clamp(21px, 3vw, 42px); }
 .serif-accent { color: var(--accent); font-family: var(--serif); font-weight: 400; }
+:is(.about-intro, .location-intro, #gallery .section-head, #comfort .section-head) {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+:is(.about-intro, .location-intro, #gallery .section-head) p { max-width: none; }
+:is(#scale, #privacy) .copy { width: min(100%, 34rem); justify-self: center; }
+:is(.about-intro, #scale .copy, #privacy .copy) h2 { text-wrap: balance; }
 .about-photo { margin-top: clamp(28px, 4vw, 60px); }
 .about-photo img { aspect-ratio: 2.25; object-position: center 63%; border-radius: 4px; }
 #scale { background: var(--sand); }
@@ -330,7 +337,6 @@ a, button { touch-action: manipulation; }
 #scale .photo img { aspect-ratio: 1.48; border-radius: 4px; }
 .gallery-title { font-family: var(--serif); font-weight: 400; }
 .location-intro .location-address { margin-top: 12px; color: var(--accent); font-weight: 700; }
-.location-intro p { max-width: 68ch; }
 .location-map-footer { margin-top: 12px; }
 
 #gallery .section-head p { color: var(--light-muted); }
@@ -390,6 +396,7 @@ a, button { touch-action: manipulation; }
   padding: clamp(30px, 4vw, 56px);
 }
 .comfort-content h3 { margin-bottom: clamp(18px, 2vw, 27px); }
+.comfort-content p { max-width: 42ch; }
 .comfort-content p + p { margin-top: 13px; }
 .comfort-content .comfort-note {
   margin-top: clamp(22px, 2.4vw, 34px);
