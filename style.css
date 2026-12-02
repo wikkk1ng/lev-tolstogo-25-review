@@ -327,7 +327,7 @@ a, button { touch-action: manipulation; }
   max-width: 46rem;
   margin-inline: auto;
 }
-:is(.about-intro, .location-intro, #gallery .section-head, #comfort .section-head) h2,
+:is(.about-intro, .location-intro, #gallery .section-head, #comfort .section-head, #scale .copy, #privacy .copy, #plans .section-head) h2,
 .location-address, .comfort-slogan { text-align: center; }
 :is(.about-intro, .location-intro, #gallery .section-head, #comfort .section-head) p { max-width: none; }
 :is(.location-intro, #gallery .section-head, .plans-intro .section-head) p + p { margin-top: 14px; }
