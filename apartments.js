@@ -1,4 +1,4 @@
-import { apartmentsByFloor, upperUtilityRoom } from './apartment-plans.js?v=plan-boundaries';
+import { apartmentsByFloor } from './apartment-plans.js?v=anchored-room';
 
 const width = 1400;
 const height = 1042;
@@ -29,24 +29,15 @@ const colorLayers = floorColors.map(([source, destination], i) => {
     <feComposite in2="mask${i}" operator="in" result="color${i}"/>`;
 });
 const colorNodes = floorColors.map((_, i) => `<feMergeNode in="color${i}"/>`).join('');
-function paletteFilter(id, extraLayers = '') {
-  return `<filter id="${id}" x="0%" y="0%" width="100%" height="100%"
-      primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-    ${colorLayers.join('')}
-    <feMerge result="palette"><feMergeNode in="SourceGraphic"/>${colorNodes}</feMerge>
-    ${extraLayers}
-  </filter>`;
-}
-
-// The 2.10 m² room belongs to the lower-right apartment only on floors 2 and 3.
-const { left, top, right, bottom } = upperUtilityRoom;
-const utilityColorLayer = `<feFlood x="${left / width}" y="${top / height}"
-  width="${(right - left) / width}" height="${(bottom - top) / height}"
-  flood-color="${lowerRightColor}" result="utilityColor"/>
-  <feBlend in="palette" in2="utilityColor" mode="multiply"/>`;
+// Share the room contour with all three views in the drawing's coordinate system.
 document.body.insertAdjacentHTML('beforeend', `<svg class="floor-palette-definitions" width="0" height="0" aria-hidden="true">
-  ${paletteFilter('floor-palette')}
-  ${paletteFilter('floor-palette-upper', utilityColorLayer)}
+  <defs>
+    <filter id="floor-palette" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      ${colorLayers.join('')}
+      <feMerge><feMergeNode in="SourceGraphic"/>${colorNodes}</feMerge>
+    </filter>
+    <path id="upper-floor-utility-room" fill="${lowerRightColor}" d="M822 652H876V688H866V692H844V688H822Z"/>
+  </defs>
 </svg>`);
 const hotspots = document.querySelector('#apartment-hotspots');
 const dialog = document.querySelector('#apartment-dialog');
@@ -88,6 +79,11 @@ function openApartment(apartment, floor) {
   drawing.className = 'apartment-drawing';
   drawing.style.clipPath = polygon(outline, left, top, w, h);
   drawing.append(image);
+  if (floor > 1) {
+    drawing.insertAdjacentHTML('beforeend', `<svg class="office-overlay utility-overlay" viewBox="${left} ${top} ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+      <use href="#upper-floor-utility-room"/>
+    </svg>`);
+  }
 
   const entries = rooms.map(([name, x, y], i) => {
     const marker = document.createElement('span');

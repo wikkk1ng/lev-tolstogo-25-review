@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="viewers.css?v=client-review">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="location-map.css?v=parks">
-  <link rel="stylesheet" href="apartments.css?v=plan-boundaries">
+  <link rel="stylesheet" href="apartments.css?v=anchored-room">
   <script src="content.js" defer></script>
   <script src="app.js?v=plan-boundaries" defer></script>
   <script type="module" src="house-model.js?v=landscaped"></script>
   <script type="module" src="location-map.js?v=client-review"></script>
-  <script type="module" src="apartments.js?v=plan-boundaries"></script>
+  <script type="module" src="apartments.js?v=anchored-room"></script>
 </head>
 <body>
 <a class="skip" href="#about">Перейти к содержанию</a>
@@ -193,6 +193,7 @@
                   <path fill="#ffdeb4" d="M292 458H411L420 470L449 458H478V698H352V653H225V532H292Z"/>
                 </g>
               </svg>
+              <svg class="office-overlay utility-overlay" viewBox="0 0 1400 1042" preserveAspectRatio="none" aria-hidden="true"><use href="#upper-floor-utility-room"/></svg>
               <div id="apartment-hotspots" class="apartment-hotspots" role="group" aria-label="Квартиры на плане выбранного этажа"></div>
             </div>
           </div>
@@ -296,6 +297,7 @@
   <div id="image-viewport" tabindex="0" role="region" aria-label="Изображение с прокруткой"><div class="viewer-drawing">
         <img id="viewer-image" alt="">
         <svg class="office-overlay" id="viewer-offices" viewBox="0 0 1400 1042" aria-hidden="true" hidden><use href="#office-regions"/></svg>
+        <svg class="office-overlay utility-overlay" viewBox="0 0 1400 1042" preserveAspectRatio="none" aria-hidden="true"><use href="#upper-floor-utility-room"/></svg>
       </div></div>
   <button type="button" id="viewer-previous" class="viewer-arrow" aria-label="Предыдущее изображение">‹</button>
   <button type="button" id="viewer-next" class="viewer-arrow" aria-label="Следующее изображение">›</button>
