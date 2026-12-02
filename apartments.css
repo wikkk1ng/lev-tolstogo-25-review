@@ -2,7 +2,8 @@
 .apartment-plan { position: relative; width: min(100%, 930px); margin-inline: auto; }
 .floor-preview:has(.apartment-plan) { cursor: auto; }
 .floor-preview img { width: 100%; }
-#floor-image, #image-dialog[data-gallery="floor"] #viewer-image, .apartment-drawing img { filter: url(#floor-palette); }
+#floor-image, #image-dialog[data-gallery="floor"] #viewer-image, .apartment-drawing img { filter: var(--plan-palette, url(#floor-palette)); }
+img[data-upper-floor] { --plan-palette: url(#floor-palette-upper); }
 .floor-palette-definitions { position: absolute; pointer-events: none; }
 .office-overlay { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; }
 .office-overlay[hidden], .office-legend[hidden] { display: none; }

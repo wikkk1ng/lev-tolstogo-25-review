@@ -1,12 +1,16 @@
-import { apartmentsByFloor } from './apartment-plans.js?v=loggias';
+import { apartmentsByFloor, upperUtilityRoom } from './apartment-plans.js?v=plan-boundaries';
+
+const width = 1400;
+const height = 1042;
 
 // Match the flat fills of the source drawings while retaining lines, text and furniture.
+const lowerRightColor = '#edf0b6';
 const floorColors = [
   [[255, 242, 206], '#f7e4ea'], // Upper left
   [[253, 229, 221], '#d7ecf8'], // Central apartments
   [[210, 232, 250], '#ddf1e3'], // Upper right
   [[255, 209, 173], '#ffdeb4'], // Lower left
-  [[214, 235, 231], '#edf0b6'], // Lower right
+  [[214, 235, 231], lowerRightColor], // Lower right
 ];
 
 function channelMask(center) {
@@ -25,15 +29,25 @@ const colorLayers = floorColors.map(([source, destination], i) => {
     <feComposite in2="mask${i}" operator="in" result="color${i}"/>`;
 });
 const colorNodes = floorColors.map((_, i) => `<feMergeNode in="color${i}"/>`).join('');
-document.body.insertAdjacentHTML('beforeend', `<svg class="floor-palette-definitions" width="0" height="0" aria-hidden="true">
-  <filter id="floor-palette" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+function paletteFilter(id, extraLayers = '') {
+  return `<filter id="${id}" x="0%" y="0%" width="100%" height="100%"
+      primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
     ${colorLayers.join('')}
-    <feMerge><feMergeNode in="SourceGraphic"/>${colorNodes}</feMerge>
-  </filter>
-</svg>`);
+    <feMerge result="palette"><feMergeNode in="SourceGraphic"/>${colorNodes}</feMerge>
+    ${extraLayers}
+  </filter>`;
+}
 
-const width = 1400;
-const height = 1042;
+// The 2.10 m² room belongs to the lower-right apartment only on floors 2 and 3.
+const { left, top, right, bottom } = upperUtilityRoom;
+const utilityColorLayer = `<feFlood x="${left / width}" y="${top / height}"
+  width="${(right - left) / width}" height="${(bottom - top) / height}"
+  flood-color="${lowerRightColor}" result="utilityColor"/>
+  <feBlend in="palette" in2="utilityColor" mode="multiply"/>`;
+document.body.insertAdjacentHTML('beforeend', `<svg class="floor-palette-definitions" width="0" height="0" aria-hidden="true">
+  ${paletteFilter('floor-palette')}
+  ${paletteFilter('floor-palette-upper', utilityColorLayer)}
+</svg>`);
 const hotspots = document.querySelector('#apartment-hotspots');
 const dialog = document.querySelector('#apartment-dialog');
 const title = document.querySelector('#apartment-title');
@@ -63,6 +77,7 @@ function openApartment(apartment, floor) {
   figure.style.setProperty('--crop-ratio', w / h);
 
   const image = new Image();
+  image.toggleAttribute('data-upper-floor', floor > 1);
   image.src = `assets/floor-pdf-${floor}-detail.png`;
   image.alt = `Фрагмент поэтажного чертежа квартиры ${area} м²`;
   image.style.width = `${100 * width / w}%`;
