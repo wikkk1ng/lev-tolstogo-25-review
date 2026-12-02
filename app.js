@@ -1,8 +1,12 @@
 const menu = document.querySelector('.menu-button');
 let selectedFloor = 1;
 const floorImage = document.querySelector('#floor-image');
+const floorOffices = document.querySelector('#floor-offices');
+const officeLegend = document.querySelector('.office-legend');
 document.querySelectorAll('[data-floor]').forEach(button => button.addEventListener('click', () => {
  selectedFloor = Number(button.dataset.floor);
+ floorOffices.toggleAttribute('hidden', selectedFloor !== 1);
+ officeLegend.hidden = selectedFloor !== 1;
  const floor = siteContent.floors.find(f => f.floor === selectedFloor);
  floorImage.src = floor.preview;
  floorImage.alt = `Полный план ${selectedFloor}-го этажа`;
@@ -14,6 +18,7 @@ document.querySelectorAll('[data-floor]').forEach(button => button.addEventListe
 const imageDialog = document.querySelector('#image-dialog');
 const viewerTitle = document.querySelector('#viewer-title');
 const viewerImage = document.querySelector('#viewer-image');
+const viewerOffices = document.querySelector('#viewer-offices');
 const imageViewport = document.querySelector('#image-viewport');
 const floorPicker = document.querySelector('#floor-gallery-picker');
 const floorButtons = floorPicker.querySelectorAll('[data-floor-slide]');
@@ -46,6 +51,7 @@ function showSlide(index) {
  const slides = galleries[imageDialog.dataset.gallery];
  slideIndex = (index + slides.length) % slides.length;
  const slide = slides[slideIndex];
+ viewerOffices.toggleAttribute('hidden', slide.floor !== 1);
  viewerTitle.textContent = slide.title;
  if (imageDialog.dataset.gallery === 'floor') {
   floorButtons.forEach(button => {

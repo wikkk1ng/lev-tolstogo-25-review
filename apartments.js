@@ -1,4 +1,4 @@
-import { apartmentsByFloor } from './apartment-plans.js';
+import { apartmentsByFloor } from './apartment-plans.js?v=client-review';
 
 const width = 1400;
 const height = 1042;

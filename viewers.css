@@ -38,11 +38,15 @@
  overscroll-behavior: contain;
  touch-action: none;
 }
-#viewer-image {
+.viewer-drawing {
+ position: relative;
  flex: none;
+ width: max-content;
+ margin: auto;
+}
+#viewer-image {
  max-width: none;
  height: auto;
- margin: auto;
  border-radius: 10px;
  object-fit: contain;
 }

@@ -1,4 +1,4 @@
-import { places } from './location-places.js?v=parks';
+import { places } from './location-places.js?v=client-review';
 
 const home = [48.377037, 54.310623];
 const mapElement = document.querySelector('#infrastructure-map');

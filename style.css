@@ -198,7 +198,7 @@ a, button { touch-action: manipulation; }
 }
 .hero-rule::after { background: linear-gradient(to right, var(--gold), #d0ad8330); }
 .hero-slogan {
-  font: italic 400 clamp(22px, 1.95vw, 33px)/1.2 var(--serif);
+  font: 400 clamp(22px, 1.95vw, 33px)/1.2 var(--serif);
   letter-spacing: .025em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -451,6 +451,10 @@ dialog::backdrop { background: rgb(27 24 21 / 76%); }
 .site-footer nav { flex-wrap: wrap; }
 
 @media (min-width: 1200px) {
+  :is(.about-intro, .location-intro, #scale .copy, #gallery .section-head, #privacy .copy, .plans-intro) p:not(.location-address) {
+    text-align: justify;
+    hyphens: auto;
+  }
   .site-content { --media-bleed: clamp(0px, calc(10vw - 120px), 72px); }
 
   .about-photo,
