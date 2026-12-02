@@ -453,11 +453,9 @@ dialog::backdrop { background: rgb(27 24 21 / 76%); }
 .site-footer { padding-block: clamp(35px, 5vw, 68px); }
 .site-footer nav { flex-wrap: wrap; }
 
-@media (min-width: 961px) {
-  :is(.about-intro, .location-intro, #scale .copy, #gallery .section-head, #privacy .copy, .plans-intro, .comfort-content) p:not(.location-address, .comfort-note) {
-    text-align: justify;
-    hyphens: auto;
-  }
+:is(.about-intro, .location-intro, #scale .copy, #gallery .section-head, #privacy .copy, .plans-intro, .comfort-content) p {
+  margin-inline: auto;
+  text-align: center;
 }
 @media (min-width: 1200px) {
   .site-content { --media-bleed: clamp(0px, calc(10vw - 120px), 72px); }
