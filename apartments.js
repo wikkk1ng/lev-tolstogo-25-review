@@ -1,5 +1,37 @@
 import { apartmentsByFloor } from './apartment-plans.js?v=loggias';
 
+// Match the flat fills of the source drawings while retaining lines, text and furniture.
+const floorColors = [
+  [[255, 242, 206], '#f7e4ea'], // Upper left
+  [[253, 229, 221], '#d7ecf8'], // Central apartments
+  [[210, 232, 250], '#ddf1e3'], // Upper right
+  [[255, 209, 173], '#ffdeb4'], // Lower left
+  [[214, 235, 231], '#edf0b6'], // Lower right
+];
+
+function channelMask(center) {
+  return Array.from({ length: 256 }, (_, value) => {
+    const distance = Math.abs(value - center);
+    return Math.max(0, Math.min(1, (14 - distance) / 8)).toFixed(2);
+  }).join(' ');
+}
+
+const colorLayers = floorColors.map(([source, destination], i) => {
+  const channels = source.map((channel, index) =>
+    `<feFunc${'RGB'[index]} type="table" tableValues="${channelMask(channel)}"/>`).join('');
+  return `<feComponentTransfer in="SourceGraphic">${channels}</feComponentTransfer>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 1 1 0 -2" result="mask${i}"/>
+    <feFlood flood-color="${destination}"/>
+    <feComposite in2="mask${i}" operator="in" result="color${i}"/>`;
+});
+const colorNodes = floorColors.map((_, i) => `<feMergeNode in="color${i}"/>`).join('');
+document.body.insertAdjacentHTML('beforeend', `<svg class="floor-palette-definitions" width="0" height="0" aria-hidden="true">
+  <filter id="floor-palette" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    ${colorLayers.join('')}
+    <feMerge><feMergeNode in="SourceGraphic"/>${colorNodes}</feMerge>
+  </filter>
+</svg>`);
+
 const width = 1400;
 const height = 1042;
 const hotspots = document.querySelector('#apartment-hotspots');

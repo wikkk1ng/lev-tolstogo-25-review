@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="viewers.css?v=client-review">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="location-map.css?v=parks">
-  <link rel="stylesheet" href="apartments.css?v=client-review">
+  <link rel="stylesheet" href="apartments.css?v=floor-colors">
   <script src="content.js" defer></script>
   <script src="app.js?v=client-review" defer></script>
   <script type="module" src="house-model.js?v=landscaped"></script>
   <script type="module" src="location-map.js?v=client-review"></script>
-  <script type="module" src="apartments.js?v=loggias"></script>
+  <script type="module" src="apartments.js?v=floor-colors"></script>
 </head>
 <body>
 <a class="skip" href="#about">Перейти к содержанию</a>
@@ -189,7 +189,8 @@
               <img id="floor-image" src="assets/floor-pdf-1-preview.png" alt="Полный план 1-го этажа" width="1400" height="1042" loading="lazy">
               <svg class="office-overlay" id="floor-offices" viewBox="0 0 1400 1042" aria-hidden="true">
                 <g id="office-regions">
-                  <path d="M225 267H334V215H542V392H495V445H292V380H225Z M292 458H411L420 470L449 458H478V698H352V653H225V532H292Z"/>
+                  <path fill="#f3dbe4" d="M225 267H334V215H542V392H495V445H292V380H225Z"/>
+                  <path fill="#ffdeb4" d="M292 458H411L420 470L449 458H478V698H352V653H225V532H292Z"/>
                 </g>
               </svg>
               <div id="apartment-hotspots" class="apartment-hotspots" role="group" aria-label="Квартиры на плане выбранного этажа"></div>
