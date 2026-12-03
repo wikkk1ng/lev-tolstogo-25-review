@@ -457,6 +457,10 @@ dialog::backdrop { background: rgb(27 24 21 / 76%); }
   margin-inline: auto;
   text-align: center;
 }
+:is(.about-intro, .location-intro, #scale .copy, #gallery .section-head, #privacy .copy, .plans-intro, .comfort-content) p:not(.location-address, .comfort-note) {
+  text-align: justify;
+  hyphens: auto;
+}
 @media (min-width: 1200px) {
   .site-content { --media-bleed: clamp(0px, calc(10vw - 120px), 72px); }
 
