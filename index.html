@@ -8,14 +8,13 @@
   <meta name="description" content="Клубный дом «Льва Толстого, 25». 16 квартир в историческом центре Ульяновска.">
   <title>Клубный дом «Льва Толстого, 25» — Ульяновск</title>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=justified-copy">
-  <link rel="stylesheet" href="viewers.css?v=client-review">
+  <link rel="stylesheet" href="style.css?v=no-model">
+  <link rel="stylesheet" href="viewers.css?v=no-model">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="location-map.css?v=parks">
   <link rel="stylesheet" href="apartments.css?v=office-legend">
   <script src="content.js" defer></script>
   <script src="app.js?v=plan-boundaries" defer></script>
-  <script type="module" src="house-model.js?v=landscaped"></script>
   <script type="module" src="location-map.js?v=client-review"></script>
   <script type="module" src="apartments.js?v=anchored-room"></script>
 </head>
@@ -130,7 +129,7 @@
       <div class="section-head">
         <h2 class="gallery-title">Архитектура</h2>
         <p>Высокие окна, карнизы и растительный орнамент задают ритм фасаду. Пропорции дома и светлая палитра поддерживают характер улицы Льва Толстого.</p>
-        <p>В оформлении подъезда предусмотрена та же стилистика. Детали фасада можно рассмотреть на визуализациях и в 3D-модели.</p>
+        <p>В оформлении подъезда предусмотрена та же стилистика. Детали фасада можно рассмотреть на визуализациях.</p>
       </div>
       <div class="render-gallery" id="render-gallery">
         <button class="render-card render-card--lead" data-view-image="assets/kontaktor-render-01.webp" data-view-title="Главный фасад" aria-label="Увеличить: Главный фасад"><img src="assets/kontaktor-render-01.webp" alt="Визуализация: главный фасад" width="1678" height="937" loading="lazy"><span>Главный фасад</span></button>
@@ -138,7 +137,6 @@
         <button class="render-card" data-view-image="assets/kontaktor-render-05.webp" data-view-title="Вид со стороны проезда" aria-label="Увеличить: Вид со стороны проезда"><img src="assets/kontaktor-render-05.webp" alt="Визуализация: вид со стороны проезда" width="1678" height="937" loading="lazy"><span>Вид со стороны проезда</span></button>
         <button class="render-card" data-view-image="assets/kontaktor-render-06.webp" data-view-title="Угловой вид" aria-label="Увеличить: Угловой вид"><img src="assets/kontaktor-render-06.webp" alt="Визуализация: угловой вид" width="1448" height="1086" loading="lazy"><span>Угловой вид</span></button>
         <button class="render-card" data-view-image="assets/kontaktor-render-07.webp" data-view-title="Вид сверху" aria-label="Увеличить: Вид сверху"><img src="assets/kontaktor-render-07.webp" alt="Визуализация: вид сверху" width="1672" height="941" loading="lazy"><span>Вид сверху</span></button>
-        <button class="render-card render-card--model" type="button" id="open-house-model" aria-haspopup="dialog" aria-label="Посмотреть дом в 3D"><img src="assets/model-landscaped.webp" alt="" width="1120" height="672" loading="lazy"><span><strong class="render-model-title">Посмотреть дом в 3D</strong><small>Участок, двор и соседние здания</small></span></button>
       </div>
     </div>
   </section>
@@ -250,26 +248,6 @@
   </div>
 </footer>
 <dialog id="inquiry-dialog" aria-labelledby="inquiry-title"><button class="close-dialog" aria-label="Закрыть окно">×</button><h2 id="inquiry-title">Обсудить квартиру</h2><p id="selected-plan"></p><p class="muted">Это демонстрация заявки. Отправка менеджеру и SMS пока не подключены.</p><form id="inquiry-form"><label>Ваш телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="22" placeholder="+7 (___) ___-__-__"></label><label class="checkbox"><input type="checkbox" required><span>Понимаю, что это тест и звонка не будет.</span></label><button class="button" type="submit">Проверить заявку </button><p class="form-status" role="status"></p></form></dialog>
-<dialog id="house-model-dialog" aria-labelledby="house-model-title">
-  <div class="house-model-header">
-    <h2 id="house-model-title">Дом в 3D</h2>
-    <button type="button" id="close-house-model" aria-label="Закрыть 3D-просмотр">×</button>
-  </div>
-  <div class="house-model-stage">
-    <model-viewer id="house-model" alt="3D-модель дома на улице Льва Толстого, 25 с участком и соседними зданиями"
-      camera-controls disable-pan touch-action="none" loading="eager" interaction-prompt="none"
-      camera-orbit="33deg 55deg 108%" min-camera-orbit="auto 12deg 22%" max-camera-orbit="auto 89deg 180%"
-      field-of-view="30deg" environment-image="neutral" exposure="0.82" shadow-intensity="0.75"></model-viewer>
-    <img id="house-model-poster" src="assets/model-landscaped.webp" alt="Общий вид дома, участка и соседних зданий" loading="lazy">
-    <p id="house-model-status" role="status"></p>
-  </div>
-  <div class="house-model-presets" role="group" aria-label="Ракурсы 3D-модели">
-    <button type="button" data-orbit="33deg 55deg" data-radius="108" data-wide-radius="61" data-target="2m 4.4m -14.5m" aria-pressed="true" disabled>Участок</button>
-    <button type="button" data-orbit="25deg 72deg" data-radius="54" data-target="1.25m 4.4m -12m" aria-pressed="false" disabled>С улицы</button>
-    <button type="button" data-orbit="-142deg 65deg" data-radius="60" data-target="1.25m 4.4m -16m" aria-pressed="false" disabled>Со двора</button>
-    <button type="button" data-orbit="2deg 13deg" data-radius="112" aria-pressed="false" disabled>Сверху</button>
-  </div>
-</dialog>
 <dialog id="apartment-dialog" aria-labelledby="apartment-title">
   <button type="button" class="close-dialog" id="apartment-close" aria-label="Закрыть план квартиры">×</button>
   <h2 id="apartment-title"></h2>

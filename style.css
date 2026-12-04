@@ -361,20 +361,6 @@ a, button { touch-action: manipulation; }
 .render-card > span { display: block; padding: 10px 0 2px; color: var(--light-muted); font-size: 14px; }
 .render-card > span { transition: color 280ms ease; }
 .render-card:hover > span { text-decoration: underline; text-underline-offset: 4px; color: var(--light-text); }
-.render-card--model {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
-  grid-column: 1 / -1;
-  align-items: center;
-  margin-top: 12px;
-  background: #49322c;
-  border: 1px solid #d0ad8363;
-}
-.render-card--model img { aspect-ratio: 2.12; object-position: center; }
-.render-card--model > span { padding: 22px clamp(24px, 4vw, 60px); color: var(--light-text); }
-.render-model-title { display: block; font-weight: 650; font-size: clamp(22px, 3.05vw, 44px); letter-spacing: -.05em; line-height: 1.15; }
-.render-card--model small { display: block; margin-top: 7px; color: var(--light-muted); font-size: 14px; }
-
 #privacy { background: var(--sand); }
 #privacy .photo img { aspect-ratio: 1.37; border-radius: 4px; }
 .section-head .comfort-slogan {
@@ -469,8 +455,6 @@ dialog::backdrop { background: rgb(27 24 21 / 76%); }
     margin-inline: calc(0px - var(--media-bleed));
   }
 
-  .render-card--model { margin-inline: var(--media-bleed); }
-
   #scale .photo,
   .map-frame,
   .comfort-feature {
@@ -500,11 +484,9 @@ dialog::backdrop { background: rgb(27 24 21 / 76%); }
   .about-photo img { aspect-ratio: auto; }
   .render-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 11px; }
   .render-card { grid-column: span 1; }
-  .render-card--lead, .render-card--model { grid-column: 1 / -1; }
+  .render-card--lead { grid-column: 1 / -1; }
   .render-card--lead img, .render-card--dusk img { height: auto; }
   .render-card--lead img { aspect-ratio: 1.68; }
-  .render-card--model { grid-template-columns: minmax(0, 1fr); margin-top: 4px; }
-  .render-card--model > span { padding: 16px 19px 19px; }
   .render-card > span { font-size: 14px; }
   .floor-actions { align-items: flex-start; }
   .zoom-hint { position: static; display: inline-block; margin: 3px 0 6px; }
