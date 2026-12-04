@@ -143,19 +143,22 @@ a, button { touch-action: manipulation; }
   z-index: -1;
   inset: 0;
 }
-.hero-visual img {
+.hero-visual::before {
   position: absolute;
-  top: 50%;
-  right: 0;
-  width: 82%;
-  height: min(94%, 68vw);
-  transform: translateY(-50%);
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 39%;
+  content: "";
+  background: url("assets/kontaktor-render-02.webp") left center / auto 100% no-repeat;
+  mask-image: linear-gradient(to right, #000 30%, transparent 76%);
+}
+.hero-visual img {
+  width: 92%;
+  height: 100%;
+  margin-left: auto;
   object-fit: cover;
-  object-position: left center;
-  mask-image:
-    linear-gradient(to right, transparent, #000 20%),
-    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
+  object-position: 42% center;
+  mask-image: linear-gradient(to right, transparent, #000 20%);
 }
 .hero-visual::after {
   position: absolute;
@@ -269,7 +272,7 @@ a, button { touch-action: manipulation; }
   .hero-highlights svg { width: clamp(31px, 2.8vw, 46px); }
 }
 @media (min-width: 1350px) {
-  .hero-visual img { width: 77%; }
+  .hero-visual img { width: 84%; mask-image: linear-gradient(to right, transparent, #000 17%); }
 }
 @media (max-width: 960px) {
   .hero {
@@ -286,8 +289,8 @@ a, button { touch-action: manipulation; }
   .hero-slogan { font-size: clamp(16px, 3.15vw, 29px); }
   .hero-rule { max-width: 425px; }
   .hero-visual { position: relative; grid-area: visual; z-index: 0; }
-  .hero-visual img { position: static; width: 100%; height: auto; transform: none; mask-image: none; }
-  .hero-visual::after { display: none; }
+  .hero-visual img { width: 100%; height: auto; mask-image: none; }
+  .hero-visual::before, .hero-visual::after { display: none; }
   .hero-highlights {
     position: static;
     grid-area: highlights;
@@ -352,7 +355,6 @@ a, button { touch-action: manipulation; }
 }
 .render-card--lead { grid-column: span 7; }
 .render-card--dusk { grid-column: span 5; }
-.render-card--wide { grid-column: span 6; }
 .render-card img { height: auto; aspect-ratio: 1.57; object-fit: cover; object-position: center; }
 .render-card--lead img, .render-card--dusk img { height: clamp(235px, 30vw, 438px); }
 .render-card--dusk img { object-position: 57% center; }
