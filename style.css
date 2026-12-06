@@ -149,7 +149,7 @@ a, button { touch-action: manipulation; }
   inset: 0 auto 0 0;
   width: 39%;
   content: "";
-  background: url("assets/kontaktor-render-02.webp") left center / auto 100% no-repeat;
+  background: url("assets/facade-sunny-street.webp") left center / auto 100% no-repeat;
   mask-image: linear-gradient(to right, #000 30%, transparent 76%);
 }
 .hero-visual img {
@@ -167,7 +167,7 @@ a, button { touch-action: manipulation; }
   pointer-events: none;
   background:
     linear-gradient(180deg, #18202d69, transparent 26%, transparent 77%, #1517174c),
-    linear-gradient(90deg, #171818b8, #171818c9 24%, #17181882 36%, #17181819 48%, transparent 62%);
+    linear-gradient(90deg, #1718189e, #171818a3 24%, #1718186b 36%, #17181815 48%, transparent 62%);
 }
 .hero-intro {
   align-self: center;
@@ -355,6 +355,7 @@ a, button { touch-action: manipulation; }
 }
 .render-card--lead { grid-column: span 7; }
 .render-card--dusk { grid-column: span 5; }
+.render-card--wide { grid-column: span 6; }
 .render-card img { height: auto; aspect-ratio: 1.57; object-fit: cover; object-position: center; }
 .render-card--lead img, .render-card--dusk img { height: clamp(235px, 30vw, 438px); }
 .render-card--dusk img { object-position: 57% center; }
