@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="viewers.css?v=no-model">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="location-map.css?v=parks">
-  <link rel="stylesheet" href="apartments.css?v=office-legend">
-  <script src="content.js" defer></script>
-  <script src="app.js?v=plan-boundaries" defer></script>
+  <link rel="stylesheet" href="apartments.css?v=plan-colors">
+  <script src="content.js?v=plan-colors" defer></script>
+  <script src="app.js?v=plan-colors" defer></script>
   <script type="module" src="location-map.js?v=client-review"></script>
-  <script type="module" src="apartments.js?v=anchored-room"></script>
+  <script type="module" src="apartments.js?v=plan-colors"></script>
 </head>
 <body>
 <a class="skip" href="#about">Перейти к содержанию</a>
@@ -186,14 +186,7 @@
         <div class="floor-card">
           <div class="floor-preview">
             <div class="apartment-plan">
-              <img id="floor-image" src="assets/floor-pdf-1-preview.png" alt="Полный план 1-го этажа" width="1400" height="1042" loading="lazy">
-              <svg class="office-overlay" id="floor-offices" viewBox="0 0 1400 1042" aria-hidden="true">
-                <g id="office-regions">
-                  <path fill="#f3dbe4" d="M225 267H334V215H542V392H495V445H292V380H225Z"/>
-                  <path fill="#ffdeb4" d="M292 458H411L420 470L449 458H478V698H352V653H225V532H292Z"/>
-                </g>
-              </svg>
-              <svg class="office-overlay utility-overlay" viewBox="0 0 1400 1042" preserveAspectRatio="none" aria-hidden="true"><use href="#upper-floor-utility-room"/></svg>
+              <img id="floor-image" src="assets/floor-pdf-1-preview.png?v=plan-colors" alt="Полный план 1-го этажа" width="1400" height="1042" loading="lazy">
               <div id="apartment-hotspots" class="apartment-hotspots" role="group" aria-label="Квартиры на плане выбранного этажа"></div>
             </div>
           </div>
@@ -276,8 +269,6 @@
   </div>
   <div id="image-viewport" tabindex="0" role="region" aria-label="Изображение с прокруткой"><div class="viewer-drawing">
         <img id="viewer-image" alt="">
-        <svg class="office-overlay" id="viewer-offices" viewBox="0 0 1400 1042" aria-hidden="true" hidden><use href="#office-regions"/></svg>
-        <svg class="office-overlay utility-overlay" viewBox="0 0 1400 1042" preserveAspectRatio="none" aria-hidden="true"><use href="#upper-floor-utility-room"/></svg>
       </div></div>
   <button type="button" id="viewer-previous" class="viewer-arrow" aria-label="Предыдущее изображение">‹</button>
   <button type="button" id="viewer-next" class="viewer-arrow" aria-label="Следующее изображение">›</button>

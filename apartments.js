@@ -3,42 +3,6 @@ import { apartmentsByFloor } from './apartment-plans.js?v=anchored-room';
 const width = 1400;
 const height = 1042;
 
-// Match the flat fills of the source drawings while retaining lines, text and furniture.
-const lowerRightColor = '#edf0b6';
-const floorColors = [
-  [[255, 242, 206], '#f7e4ea'], // Upper left
-  [[253, 229, 221], '#d7ecf8'], // Central apartments
-  [[210, 232, 250], '#ddf1e3'], // Upper right
-  [[255, 209, 173], '#ffdeb4'], // Lower left
-  [[214, 235, 231], lowerRightColor], // Lower right
-];
-
-function channelMask(center) {
-  return Array.from({ length: 256 }, (_, value) => {
-    const distance = Math.abs(value - center);
-    return Math.max(0, Math.min(1, (14 - distance) / 8)).toFixed(2);
-  }).join(' ');
-}
-
-const colorLayers = floorColors.map(([source, destination], i) => {
-  const channels = source.map((channel, index) =>
-    `<feFunc${'RGB'[index]} type="table" tableValues="${channelMask(channel)}"/>`).join('');
-  return `<feComponentTransfer in="SourceGraphic">${channels}</feComponentTransfer>
-    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 1 1 0 -2" result="mask${i}"/>
-    <feFlood flood-color="${destination}"/>
-    <feComposite in2="mask${i}" operator="in" result="color${i}"/>`;
-});
-const colorNodes = floorColors.map((_, i) => `<feMergeNode in="color${i}"/>`).join('');
-// Share the room contour with all three views in the drawing's coordinate system.
-document.body.insertAdjacentHTML('beforeend', `<svg class="floor-palette-definitions" width="0" height="0" aria-hidden="true">
-  <defs>
-    <filter id="floor-palette" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      ${colorLayers.join('')}
-      <feMerge><feMergeNode in="SourceGraphic"/>${colorNodes}</feMerge>
-    </filter>
-    <path id="upper-floor-utility-room" fill="${lowerRightColor}" d="M822 652H876V688H866V692H844V688H822Z"/>
-  </defs>
-</svg>`);
 const hotspots = document.querySelector('#apartment-hotspots');
 const dialog = document.querySelector('#apartment-dialog');
 const title = document.querySelector('#apartment-title');
@@ -68,8 +32,7 @@ function openApartment(apartment, floor) {
   figure.style.setProperty('--crop-ratio', w / h);
 
   const image = new Image();
-  image.toggleAttribute('data-upper-floor', floor > 1);
-  image.src = `assets/floor-pdf-${floor}-detail.png`;
+  image.src = siteContent.floors.find(plan => plan.floor === floor).image;
   image.alt = `Фрагмент поэтажного чертежа квартиры ${area} м²`;
   image.style.width = `${100 * width / w}%`;
   image.style.left = `${-100 * left / w}%`;
@@ -79,11 +42,6 @@ function openApartment(apartment, floor) {
   drawing.className = 'apartment-drawing';
   drawing.style.clipPath = polygon(outline, left, top, w, h);
   drawing.append(image);
-  if (floor > 1) {
-    drawing.insertAdjacentHTML('beforeend', `<svg class="office-overlay utility-overlay" viewBox="${left} ${top} ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-      <use href="#upper-floor-utility-room"/>
-    </svg>`);
-  }
 
   const entries = rooms.map(([name, x, y], i) => {
     const marker = document.createElement('span');
