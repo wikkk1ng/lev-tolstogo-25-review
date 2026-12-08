@@ -54,3 +54,16 @@ export const apartmentsByFloor = {
   2: upperFloor,
   3: upperFloor,
 };
+
+export const firstFloorOffices = [
+  {
+    position: 'верхнее на плане',
+    badge: [386, 327],
+    outline: [[209,198],[552,198],[552,450],[209,450]],
+  },
+  {
+    position: 'нижнее на плане',
+    badge: [360, 568],
+    outline: [[209,451],[540,451],[540,510],[483,510],[483,714],[209,714]],
+  },
+];

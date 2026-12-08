@@ -1,4 +1,4 @@
-import { apartmentsByFloor } from './apartment-plans.js?v=anchored-room';
+import { apartmentsByFloor, firstFloorOffices } from './apartment-plans.js?v=office-zoom';
 
 const width = 1400;
 const height = 1042;
@@ -9,6 +9,7 @@ const title = document.querySelector('#apartment-title');
 const details = document.querySelector('#apartment-details');
 const figure = document.querySelector('#apartment-figure');
 const legend = document.querySelector('#apartment-rooms');
+const legendPanel = legend.closest('.apartment-legend');
 const close = document.querySelector('#apartment-close');
 
 function polygon(points, left, top, w, h) {
@@ -23,17 +24,16 @@ function bounds(points, padding = 0) {
   return { left, top, w, h };
 }
 
-function openApartment(apartment, floor) {
-  const { outline, area, rooms } = apartment;
+function openPlan({ outline, heading, subtitle, rooms = [] }, floor) {
   const { left, top, w, h } = bounds(outline, 4);
 
-  title.textContent = `Квартира ${area} м²`;
-  details.textContent = `${floor} этаж`;
+  title.textContent = heading;
+  details.textContent = subtitle;
   figure.style.setProperty('--crop-ratio', w / h);
 
   const image = new Image();
   image.src = siteContent.floors.find(plan => plan.floor === floor).image;
-  image.alt = `Фрагмент поэтажного чертежа квартиры ${area} м²`;
+  image.alt = `Фрагмент поэтажного чертежа. ${heading}, ${subtitle.toLowerCase()}`;
   image.style.width = `${100 * width / w}%`;
   image.style.left = `${-100 * left / w}%`;
   image.style.top = `${-100 * top / h}%`;
@@ -59,39 +59,58 @@ function openApartment(apartment, floor) {
 
   figure.replaceChildren(drawing);
   legend.replaceChildren(...entries);
+  legendPanel.hidden = entries.length === 0;
   dialog.showModal();
   close.focus();
 }
 
-function showApartments(floor) {
-  const buttons = apartmentsByFloor[floor].map(apartment => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'apartment-hotspot';
-    const name = `Открыть квартиру ${apartment.area} м², ${floor} этаж`;
-    button.setAttribute('aria-label', name);
-    button.title = name;
-    const { left, top, w, h } = bounds(apartment.outline);
-    button.style.left = `${100 * left / width}%`;
-    button.style.top = `${100 * top / height}%`;
-    button.style.width = `${100 * w / width}%`;
-    button.style.height = `${100 * h / height}%`;
-    button.style.clipPath = polygon(apartment.outline, left, top, w, h);
+function createHotspot(plan, floor, className) {
+  const { outline, badge, badgeText, name } = plan;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.setAttribute('aria-label', name);
+  button.title = name;
+  const { left, top, w, h } = bounds(outline);
+  button.style.left = `${100 * left / width}%`;
+  button.style.top = `${100 * top / height}%`;
+  button.style.width = `${100 * w / width}%`;
+  button.style.height = `${100 * h / height}%`;
+  button.style.clipPath = polygon(outline, left, top, w, h);
 
-    const badge = document.createElement('span');
-    badge.textContent = apartment.area;
-    badge.setAttribute('aria-hidden', 'true');
-    badge.style.left = `${100 * (apartment.badge[0] - left) / w}%`;
-    badge.style.top = `${100 * (apartment.badge[1] - top) / h}%`;
-    button.append(badge);
-    button.addEventListener('click', () => openApartment(apartment, floor));
-    return button;
+  const label = document.createElement('span');
+  label.textContent = badgeText;
+  label.setAttribute('aria-hidden', 'true');
+  label.style.left = `${100 * (badge[0] - left) / w}%`;
+  label.style.top = `${100 * (badge[1] - top) / h}%`;
+  button.append(label);
+  button.addEventListener('click', () => {
+    if (className === 'office-hotspot') button.focus();
+    openPlan(plan, floor);
   });
-  hotspots.replaceChildren(...buttons);
+  return button;
+}
+
+function showFloor(floor) {
+  const apartments = apartmentsByFloor[floor].map(apartment => createHotspot({
+    ...apartment,
+    heading: `Квартира ${apartment.area} м²`,
+    subtitle: `${floor} этаж`,
+    badgeText: apartment.area,
+    name: `Открыть квартиру ${apartment.area} м², ${floor} этаж`,
+  }, floor, 'apartment-hotspot'));
+  const offices = floor === 1 ? firstFloorOffices.map(office => createHotspot({
+    ...office,
+    heading: 'Нежилое помещение',
+    subtitle: `1 этаж · ${office.position}`,
+    badgeText: 'Нежилое',
+    name: `Открыть нежилое помещение, ${office.position}, 1 этаж`,
+  }, floor, 'office-hotspot')) : [];
+  hotspots.replaceChildren(...apartments, ...offices);
 }
 
 document.querySelectorAll('button[data-floor]').forEach(button => {
-  button.addEventListener('click', () => showApartments(Number(button.dataset.floor)));
+  button.addEventListener('click', () => showFloor(Number(button.dataset.floor)));
 });
 close.addEventListener('click', () => dialog.close());
-showApartments(1);
+showFloor(1);
