@@ -55,10 +55,11 @@ export const apartmentsByFloor = {
   3: upperFloor,
 };
 
-// The first-floor room schedule identifies rooms 119–126.
+// The first-floor room schedule identifies rooms 119–126. Areas include all rooms in each block.
 export const firstFloorOffices = [
   {
     position: 'верхнее на плане',
+    area: '75,20',
     badge: [386, 327],
     outline: [[209,198],[552,198],[552,450],[209,450]],
     rooms: [
@@ -68,6 +69,7 @@ export const firstFloorOffices = [
   },
   {
     position: 'нижнее на плане',
+    area: '64,90',
     badge: [360, 568],
     outline: [[209,451],[540,451],[540,510],[483,510],[483,714],[209,714]],
     rooms: [

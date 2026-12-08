@@ -1,4 +1,4 @@
-import { apartmentsByFloor, firstFloorOffices } from './apartment-plans.js?v=office-rooms';
+import { apartmentsByFloor, firstFloorOffices } from './apartment-plans.js?v=office-areas';
 
 const width = 1400;
 const height = 1042;
@@ -103,8 +103,8 @@ function showFloor(floor) {
     ...office,
     heading: 'Нежилое помещение',
     subtitle: `1 этаж · ${office.position}`,
-    badgeText: 'Нежилое',
-    name: `Открыть нежилое помещение, ${office.position}, 1 этаж`,
+    badgeText: office.area,
+    name: `Открыть нежилое помещение ${office.area} м², ${office.position}, 1 этаж`,
   }, floor, 'office-hotspot')) : [];
   hotspots.replaceChildren(...apartments, ...offices);
 }
