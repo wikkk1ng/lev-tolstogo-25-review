@@ -1,4 +1,4 @@
-import { apartmentsByFloor, firstFloorOffices } from './apartment-plans.js?v=office-zoom';
+import { apartmentsByFloor, firstFloorOffices } from './apartment-plans.js?v=office-rooms';
 
 const width = 1400;
 const height = 1042;

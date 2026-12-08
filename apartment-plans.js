@@ -1,5 +1,5 @@
 // Coordinates refer to the unchanged 1400 × 1042 floor previews.
-// Room labels describe the symbols on the drawings; sales IDs and official room names are not supplied.
+// Apartment room labels describe the symbols on the drawings.
 const yellow = {
   area: '71,60', badge: [302, 401],
   outline: [[210,198],[554,198],[554,454],[210,454]],
@@ -55,15 +55,24 @@ export const apartmentsByFloor = {
   3: upperFloor,
 };
 
+// The first-floor room schedule identifies rooms 119–126.
 export const firstFloorOffices = [
   {
     position: 'верхнее на плане',
     badge: [386, 327],
     outline: [[209,198],[552,198],[552,450],[209,450]],
+    rooms: [
+      ['Коммерческое помещение',402,351], ['Тамбур',292,228],
+      ['Котельная',271,430], ['Санузел',513,435],
+    ],
   },
   {
     position: 'нижнее на плане',
     badge: [360, 568],
     outline: [[209,451],[540,451],[540,510],[483,510],[483,714],[209,714]],
+    rooms: [
+      ['Коммерческое помещение',378,592], ['Тамбур',239,683],
+      ['Котельная',265,513], ['Санузел',507,496],
+    ],
   },
 ];
