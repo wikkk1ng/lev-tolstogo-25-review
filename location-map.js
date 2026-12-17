@@ -212,12 +212,18 @@ function addPin(place) {
 }
 
 async function loadMap() {
-  status.textContent = 'Загружаем карту…';
+  const showFallback = () => {
+    status.textContent = 'Интерактивная карта недоступна. Показана схема района.';
+  };
+  const timer = window.setTimeout(showFallback, 12000);
   try {
     api = await import('./assets/vendor/maplibre/maplibre-gl.mjs');
     api.setWorkerUrl(new URL('./assets/vendor/maplibre/maplibre-gl-worker.mjs', import.meta.url).href);
     map = new api.Map({
       container: mapElement,
+      transformRequest(url) {
+        return { url, credentials: 'omit', referrerPolicy: 'no-referrer' };
+      },
       style: 'https://tiles.openfreemap.org/styles/liberty',
       center: home,
       zoom: 15.2,
@@ -235,11 +241,7 @@ async function loadMap() {
     });
     map.touchZoomRotate.disableRotation();
     map.addControl(new api.NavigationControl({ showCompass: false }), 'bottom-left');
-    const timer = window.setTimeout(() => {
-      status.textContent = 'Карта пока недоступна. Адрес можно открыть по ссылке под картой.';
-    }, 12000);
     map.once('load', () => {
-      window.clearTimeout(timer);
       for (const layer of map.getStyle().layers) {
         if (layer['source-layer'] === 'poi') {
           map.setLayoutProperty(layer.id, 'visibility', 'none');
@@ -250,17 +252,28 @@ async function loadMap() {
             ['coalesce', ['get', 'name:nonlatin'], ['get', 'name'], ['get', 'name:latin'], ['get', 'name_en']]);
         }
       }
-      status.textContent = '';
-      reset.hidden = false;
-      houseMarker = addPin(house);
-      map.on('move', scheduleLabels);
-      map.on('resize', scheduleLabels);
-      document.fonts.ready.then(scheduleLabels);
-      loaded = true;
-      setFilter(current);
+      // A loaded style can still have an empty canvas if the tiles failed.
+      function revealMap() {
+        if (!map.queryRenderedFeatures().length) return;
+        map.off('idle', revealMap);
+        window.clearTimeout(timer);
+        status.textContent = '';
+        mapElement.removeAttribute('inert');
+        document.querySelector('.map-static').hidden = true;
+        reset.hidden = false;
+        houseMarker = addPin(house);
+        map.on('move', scheduleLabels);
+        map.on('resize', scheduleLabels);
+        document.fonts.ready.then(scheduleLabels);
+        loaded = true;
+        setFilter(current);
+      }
+      map.on('idle', revealMap);
+      revealMap();
     });
   } catch {
-    status.textContent = 'Карта недоступна в этом браузере. Адрес можно открыть по ссылке под картой.';
+    window.clearTimeout(timer);
+    showFallback();
   }
 }
 
@@ -281,9 +294,13 @@ reset.addEventListener('click', () => {
   map.easeTo({ ...overviewCamera(), duration: reducedMotion.matches ? 0 : 420 });
 });
 
-const observer = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.isIntersecting)) return;
-  observer.disconnect();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadMap();
+  }, { rootMargin: '260px' });
+  observer.observe(mapElement);
+} else {
   loadMap();
-}, { rootMargin: '260px' });
-observer.observe(mapElement);
+}

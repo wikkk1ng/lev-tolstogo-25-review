@@ -492,3 +492,21 @@ dialog::backdrop { background: rgb(27 24 21 / 76%); }
   .site-header, .header-brand { transition: none; }
   .render-card > span { transition: none; }
 }
+
+/* Hosting preview */
+.contact-actions, .location-map-footer { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+.footer-notice { margin-top:24px; padding-top:18px; border-top:1px solid #d0ad8355; color:var(--light-muted); font-size:14px; }
+.footer-notice p + p { margin-top:10px; }
+#apartment-offer { margin-bottom:16px; font-weight:700; color:var(--accent); }
+#places {scroll-margin-top:24px;}
+.map-place-button:disabled {color:var(--ink); text-decoration:none; cursor:default; opacity:1;}
+.legal-page {max-width:780px; padding-block:clamp(30px,5vw,70px);}
+.legal-page h1 {font:400 clamp(36px,5.2vw,58px)/1.08 var(--serif); margin:28px 0;}
+.legal-page h2 {font-size:clamp(23px,3vw,30px);margin:32px 0 12px;}
+.legal-page p {margin:12px 0;}
+.legal-page a {text-decoration:underline;text-underline-offset:4px;color:var(--accent);}
+.legal-page .brand {text-decoration:none;}
+.legal-page .brand span {color:var(--accent);}
+@media(max-width:480px) {
+  .contact-card .button {width:100%;}
+}

@@ -41,6 +41,51 @@
   text-underline-offset: 3px;
 }
 .map-frame { position: relative; min-width: 0; }
+.nearby-map[inert] { opacity: 0; pointer-events: none; }
+.map-static {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sand);
+}
+.map-static img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.map-static small {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 3px 6px;
+  font-size: 11px;
+  background: var(--paper);
+}
+.map-static a { text-decoration: underline; }
+.map-static::after, .map-address {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 5px #253b3d40;
+}
+.map-static::after {
+  content: "";
+  background: var(--accent);
+  border: 3px solid var(--paper);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.map-address {
+  transform: translate(-50%, calc(-100% - 15px));
+  background: #f2e1cb;
+  color: #382716;
+  border: 1px solid #ab8058;
+  border-radius: 4px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 750;
+}
 .nearby-map {
   position: relative;
   width: 100%;
@@ -78,11 +123,11 @@
 .map-status {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: 12px;
   left: 50%;
   width: max-content;
   max-width: calc(100% - 32px);
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 5px;

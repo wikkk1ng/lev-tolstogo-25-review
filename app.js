@@ -10,7 +10,6 @@ document.querySelectorAll('[data-floor]').forEach(button => button.addEventListe
  floorImage.alt = `Полный план ${selectedFloor}-го этажа`;
  document.querySelector('#floor-label').textContent = `План ${selectedFloor}-го этажа`;
  document.querySelector('#floor-preview').setAttribute('aria-label', `Открыть галерею планировок с ${selectedFloor}-го этажа`);
- document.querySelector('#floor-inquiry').dataset.inquiry = `Квартиры на ${selectedFloor}-м этаже`;
  document.querySelectorAll('[data-floor]').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
 }));
 const imageDialog = document.querySelector('#image-dialog');
@@ -172,17 +171,6 @@ function closeMenu(){ nav.classList.remove('open'); menu.setAttribute('aria-expa
 menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded',String(open)); menu.setAttribute('aria-label',open ? 'Закрыть меню' : 'Открыть меню'); });
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click',closeMenu));
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
-const dialog = document.querySelector('#inquiry-dialog');
-document.addEventListener('click', e => { const button = e.target.closest('[data-inquiry]'); if(!button) return; document.querySelector('#selected-plan').textContent = button.dataset.inquiry; dialog.querySelector('form').reset(); dialog.querySelector('.form-status').textContent = ''; dialog.showModal(); });
-document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if(e.target === dialog){const r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();} });
-document.querySelectorAll('form').forEach(form => {
- const phone = form.querySelector('[name="phone"]');
- phone.addEventListener('input', () => phone.setCustomValidity(''));
- form.addEventListener('submit', e => { e.preventDefault(); const digits=phone.value.replace(/\D/g,''); if(!/^[+0-9()\s-]+$/.test(phone.value) || digits.length < 10 || digits.length > 15){phone.setCustomValidity('Введите номер из 10–15 цифр.');phone.reportValidity();return;} form.querySelector('.form-status').textContent='Форма проверена. Это демонстрация: заявка не отправлена, данные не сохранены.'; });
-});
-
-
 const siteHeader = document.querySelector('.site-header');
 const heroTitle = document.querySelector('#hero-title');
 function updateHeaderBackdrop() {

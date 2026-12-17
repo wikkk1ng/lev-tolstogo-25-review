@@ -2,21 +2,24 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src 'self' blob:; frame-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#32201E">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Клубный дом «Льва Толстого, 25». 16 квартир в историческом центре Ульяновска.">
   <title>Клубный дом «Льва Толстого, 25» — Ульяновск</title>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=seamless-hero">
+  <link rel="stylesheet" href="style.css?v=docs-20261217">
   <link rel="stylesheet" href="viewers.css?v=no-model">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="location-map.css?v=parks">
+  <link rel="stylesheet" href="location-map.css?v=auto">
   <link rel="stylesheet" href="apartments.css?v=office-zoom">
   <script src="content.js?v=plan-colors" defer></script>
-  <script src="app.js?v=plan-colors" defer></script>
-  <script type="module" src="location-map.js?v=client-review"></script>
-  <script type="module" src="apartments.js?v=office-areas"></script>
+  <script src="app.js?v=docs-20261217" defer></script>
+  <script type="module" src="location-map.js?v=auto"></script>
+  <script type="module" src="apartments.js?v=docs-20261217"></script>
 </head>
 <body>
 <a class="skip" href="#about">Перейти к содержанию</a>
@@ -63,7 +66,7 @@
           Выбрать квартиру
           <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19m-5-5 5 5-5 5"/></svg>
         </a>
-        <button class="button hero-consult" type="button" data-inquiry="Общая консультация">Получить консультацию</button>
+        <a class="button hero-consult" href="#contacts">Получить консультацию</a>
       </div>
     </div>
     <figure class="hero-visual">
@@ -108,13 +111,18 @@
           <div class="map-filter-detail" aria-live="polite"></div>
         </aside>
         <div class="map-frame">
-          <div id="infrastructure-map" class="nearby-map" aria-label="Карта района вокруг дома на улице Льва Толстого, 25 в Ульяновске" role="region"></div>
+          <div id="infrastructure-map" class="nearby-map" inert aria-label="Карта района вокруг дома на улице Льва Толстого, 25 в Ульяновске" role="region"></div>
+          <div class="map-static">
+            <img src="assets/area.png" loading="lazy" width="1200" height="700" alt="Льва Толстого, 25 в Ульяновске, рядом с улицей 12 Сентября">
+            <span class="map-address">Льва Толстого, 25</span>
+            <small><a href="https://openfreemap.org/" rel="noreferrer">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap</a></small>
+          </div>
           <p class="map-status" role="status"></p>
           <button type="button" class="map-reset" aria-label="Вернуться к дому" title="Вернуться к дому" hidden></button>
         </div>
       </div>
       <div class="location-map-footer"><a href="https://www.openstreetmap.org/?mlat=54.310623&amp;mlon=48.377037#map=17/54.310623/48.377037" target="_blank" rel="noopener noreferrer">Открыть адрес на OpenStreetMap</a></div>
-      <div class="map-summary">
+      <div class="map-summary" id="places" tabindex="-1">
         <div><h3>Образование</h3><p>Школа № 6, детские сады № 6 и № 132, фармацевтический колледж и медфакультет УлГУ. На улице Ленина — Губернаторская детская школа искусств и Детская художественная школа.</p></div>
         <div><h3>Здоровье и спорт</h3><p>Детская больница № 1, поликлиника № 2, «Динамо», ULTRA и легкоатлетический манеж «Спартак».</p></div>
         <div><h3>Магазины</h3><p>«Гулливер», «Магнит», «Пятёрочка» и торговый центр «Пассаж».</p></div>
@@ -192,7 +200,7 @@
           </div>
           <div class="floor-actions">
             <button type="button" class="text-link apartment-floor-link" id="floor-preview" aria-label="Открыть галерею планировок с 1-го этажа">Открыть план этажа</button>
-            <button class="button" id="floor-inquiry" data-inquiry="Квартиры на 1-м этаже">Обсудить квартиры</button>
+            <a class="button" id="floor-inquiry" href="#contacts">Обсудить квартиры</a>
           </div>
         </div>
         <p class="fineprint office-legend"><span aria-hidden="true"></span>Нежилые помещения</p>
@@ -201,20 +209,7 @@
     </div>
   </section>
 
-  <div class="project-info">
-    <section class="section container info-section" id="finance">
-      <h2>Проектное финансирование</h2>
-      <div class="pending-row"><strong>Банк и условия финансирования</strong><span>Информация уточняется у застройщика.</span></div>
-    </section>
-    <section class="section container info-section" id="documents">
-      <h2>Документы</h2>
-      <div class="pending-row"><strong>Разрешительные документы</strong><span>Файлы появятся после предоставления застройщиком.</span></div>
-    </section>
-    <section class="section container info-section" id="construction">
-      <h2>Ход строительства</h2>
-      <div class="pending-row"><strong>Сайт «Дом Дуэт»</strong><a class="button" href="https://дом-дуэт.рф/#construction" target="_blank" rel="noopener noreferrer">Посмотреть ход строительства</a></div>
-    </section>
-  </div>
+  <div class="project-info"><section class="section container info-section" id="documents"><h2>Документы</h2><div class="pending-row"><a class="text-link" href="documents/rns-73-24-087-2026.pdf">Разрешение на строительство № 73‑24‑087‑2026 от 16.12.2026 (PDF)</a></div></section><section class="section container info-section" id="developer"><h2>Застройщик</h2><div class="pending-row"><strong>ООО СЗ «Капитал»</strong><span>ИНН 7300048736 · КПП 730001001</span><span>ОГРН 1267300000582</span><span>Юридический адрес — 432071, Ульяновская область, г. Ульяновск, ул. Федерации, д. 25, офис 18</span></div></section></div>
 
   <section class="section container contacts" id="contacts">
     <div class="contact-copy">
@@ -228,8 +223,11 @@
     </div>
     <div class="contact-card">
       <h3>Обсудить квартиру</h3>
-      <p>Демонстрационная форма. Данные никуда не отправляются.</p>
-      <form id="contact-form" method="dialog"><label>Как к вам обращаться<input name="name" autocomplete="given-name" required maxlength="80" placeholder="Ваше имя"></label><label>Номер телефона<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="22" placeholder="+7 (___) ___-__-__"></label><label class="checkbox"><input type="checkbox" required><span>Я понимаю, что это тестовая форма и обратного звонка не будет.</span></label><button class="button" type="submit">Проверить форму </button><p class="form-status" role="status"></p></form>
+      <p>Позвоните в отдел продаж или напишите нам. Укажите этаж и площадь квартиры, чтобы менеджер сразу нашёл нужную планировку.</p>
+      <div class="contact-actions">
+        <a class="button" href="tel:+79170572727">Позвонить</a>
+        <a class="text-link" href="mailto:sz_kapital_73@mail.ru">Написать на почту</a>
+      </div>
     </div>
   </section>
   </div>
@@ -238,15 +236,20 @@
   <div class="container footer-inner">
     <a class="brand" href="#home"><span>Клубный дом</span><strong>Льва Толстого, 25</strong></a>
     <nav aria-label="Информация о проекте">
-      <a href="#finance">Финансирование</a><a href="#documents">Документы</a><a href="#construction">Ход строительства</a>
+      <a href="#documents">Документы</a>
+      <a href="privacy.html">Данные и cookie</a>
     </nav>
   </div>
+  <div class="container footer-notice">
+    <p>Визуализации показывают архитектурный замысел. Фактический вид дома и благоустройства может отличаться.</p>
+    
+  </div>
 </footer>
-<dialog id="inquiry-dialog" aria-labelledby="inquiry-title"><button class="close-dialog" aria-label="Закрыть окно">×</button><h2 id="inquiry-title">Обсудить квартиру</h2><p id="selected-plan"></p><p class="muted">Это демонстрация заявки. Отправка менеджеру и SMS пока не подключены.</p><form id="inquiry-form" method="dialog"><label>Как к вам обращаться<input name="name" autocomplete="given-name" required maxlength="80" placeholder="Ваше имя"></label><label>Ваш телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="22" placeholder="+7 (___) ___-__-__"></label><label class="checkbox"><input type="checkbox" required><span>Понимаю, что это тест и звонка не будет.</span></label><button class="button" type="submit">Проверить заявку </button><p class="form-status" role="status"></p></form></dialog>
 <dialog id="apartment-dialog" aria-labelledby="apartment-title">
   <button type="button" class="close-dialog" id="apartment-close" aria-label="Закрыть план квартиры">×</button>
   <h2 id="apartment-title"></h2>
   <p id="apartment-details"></p>
+  <p id="apartment-offer" hidden></p>
   <div class="apartment-layout">
     <figure id="apartment-figure"></figure>
     <div class="apartment-legend">

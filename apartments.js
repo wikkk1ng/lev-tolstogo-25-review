@@ -1,3 +1,4 @@
+import { offers } from './offers.js';
 import { apartmentsByFloor, firstFloorOffices } from './apartment-plans.js?v=office-areas';
 
 const width = 1400;
@@ -24,11 +25,14 @@ function bounds(points, padding = 0) {
   return { left, top, w, h };
 }
 
-function openPlan({ outline, heading, subtitle, rooms = [] }, floor) {
+function openPlan({ outline, heading, subtitle, unitId, rooms = [] }, floor) {
   const { left, top, w, h } = bounds(outline, 4);
 
   title.textContent = heading;
   details.textContent = subtitle;
+  const offer = document.querySelector('#apartment-offer');
+  offer.textContent = offers[unitId] || '';
+  offer.hidden = !offer.textContent;
   figure.style.setProperty('--crop-ratio', w / h);
 
   const image = new Image();
@@ -94,6 +98,7 @@ function createHotspot(plan, floor, className) {
 function showFloor(floor) {
   const apartments = apartmentsByFloor[floor].map(apartment => createHotspot({
     ...apartment,
+    unitId: `flat-${floor}-${apartment.area.replace(",", "")}`,
     heading: `Квартира ${apartment.area} м²`,
     subtitle: `${floor} этаж`,
     badgeText: apartment.area,
@@ -101,6 +106,7 @@ function showFloor(floor) {
   }, floor, 'apartment-hotspot'));
   const offices = floor === 1 ? firstFloorOffices.map(office => createHotspot({
     ...office,
+    unitId: `office-1-${office.area.replace(",", "")}`,
     heading: 'Нежилое помещение',
     subtitle: `1 этаж · ${office.position}`,
     badgeText: office.area,
